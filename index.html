@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#D4AF37">
+    <meta name="description" content="Agende seu horário no Glaucia Andrade Estúdio de Beleza - Maracanã, RJ">
+    
+    <title>Glaucia Andrade - Estúdio de Beleza</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💇</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💇</text></svg>">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-icon">💇‍♀️</div>
+            <div class="loading-text">Glaucia Andrade</div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">💇‍♀️</span>
+                    <div class="logo-text">
+                        <h1>Glaucia Andrade</h1>
+                        <p>Estúdio de Beleza</p>
+                    </div>
+                </div>
+                <button id="adminBtn" class="admin-btn" title="Painel Administrativo">
+                    <i class="fas fa-user-shield"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- Client View -->
+            <section id="clientView" class="view active">
+                
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <h2>Você ainda mais maravilhosa!</h2>
+                    <p>Agende seu horário de forma rápida e fácil</p>
+                    <div class="hero-actions">
+                        <button id="bookBtn" class="btn btn-primary btn-large">
+                            <i class="fas fa-calendar-plus"></i>
+                            Agendar Horário
+                        </button>
+                        <a href="#" id="whatsappBtn" class="btn btn-secondary btn-large">
+                            <i class="fab fa-whatsapp"></i>
+                            Falar no WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services Section -->
+                <div class="services-section">
+                    <h3><i class="fas fa-sparkles"></i> Nossos Serviços</h3>
+                    <div id="servicesList" class="services-grid">
+                        <!-- Services loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="contact-section">
+                    <h3><i class="fas fa-map-marker-alt"></i> Localização e Contato</h3>
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <h4>Endereço</h4>
+                            <p id="addressText">Rua São Francisco Xavier, 649 - Maracanã, RJ</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h4>Telefone</h4>
+                            <p id="phoneText">(21) 2495-1756</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fab fa-whatsapp"></i>
+                            <h4>WhatsApp</h4>
+                            <p id="whatsappText">(21) 99771-7854</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>Horário</h4>
+                            <p id="hoursText">Seg-Sáb: 8h às 18h</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Booking Modal -->
+            <div id="bookingModal" class="modal">
+                <div class="modal-content modal-large">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-calendar-plus"></i> Agendar Horário</h3>
+                        <button class="modal-close" data-modal="bookingModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="bookingForm" class="booking-form">
+                            
+                            <div class="form-step active" data-step="1">
+                                <h4>1. Escolha o Serviço</h4>
+                                <div id="serviceSelection" class="service-selection">
+                                    <!-- Services loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="form-step" data-step="2">
+                                <h4>2. Selecione a Data</h4>
+                                <div class="date-picker">
+                                    <button type="button" class="date-nav" id="prevWeek">
+                                        <i class="fas fa-chevron-left"></i>
+                                    </button>
+                                    <div id="datesList" class="dates-list">
+                                        <!-- Dates loaded dynamically -->
+                                    </div>
+                                    <button type="button" class="date-nav" id="nextWeek">
+                                        <i class="fas fa-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-step" data-step="3">
+                                <h4>3. Escolha o Horário</h4>
+                                <div id="timeSlotsList" class="time-slots-grid">
+                                    <!-- Time slots loaded dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="form-step" data-step="4">
+                                <h4>4. Seus Dados</h4>
+                                <div class="form-group">
+                                    <label for="clientName">
+                                        <i class="fas fa-user"></i> Nome Completo
+                                    </label>
+                                    <input type="text" id="clientName" required placeholder="Digite seu nome">
+                                </div>
+                                <div class="form-group">
+                                    <label for="clientPhone">
+                                        <i class="fas fa-phone"></i> Telefone/WhatsApp
+                                    </label>
+                                    <input type="tel" id="clientPhone" required placeholder="(21) 99999-9999">
+                                </div>
+                                <div class="form-group">
+                                    <label for="clientNotes">
+                                        <i class="fas fa-comment"></i> Observações (opcional)
+                                    </label>
+                                    <textarea id="clientNotes" rows="3" placeholder="Alguma observação especial?"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-step" data-step="5">
+                                <h4>5. Confirme seu Agendamento</h4>
+                                <div class="booking-summary">
+                                    <div class="summary-item">
+                                        <i class="fas fa-cut"></i>
+                                        <div>
+                                            <strong>Serviço:</strong>
+                                            <span id="summaryService">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <i class="fas fa-calendar"></i>
+                                        <div>
+                                            <strong>Data:</strong>
+                                            <span id="summaryDate">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <i class="fas fa-clock"></i>
+                                        <div>
+                                            <strong>Horário:</strong>
+                                            <span id="summaryTime">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <i class="fas fa-user"></i>
+                                        <div>
+                                            <strong>Nome:</strong>
+                                            <span id="summaryName">-</span>
+                                        </div>
+                                    </div>
+                                    <div class="summary-item">
+                                        <i class="fas fa-phone"></i>
+                                        <div>
+                                            <strong>Telefone:</strong>
+                                            <span id="summaryPhone">-</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-navigation">
+                                <button type="button" id="prevStepBtn" class="btn btn-secondary" style="display: none;">
+                                    <i class="fas fa-arrow-left"></i> Voltar
+                                </button>
+                                <button type="button" id="nextStepBtn" class="btn btn-primary">
+                                    Próximo <i class="fas fa-arrow-right"></i>
+                                </button>
+                                <button type="submit" id="submitBookingBtn" class="btn btn-success" style="display: none;">
+                                    <i class="fas fa-check"></i> Confirmar Agendamento
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin View -->
+            <section id="adminView" class="view">
+                
+                <div class="admin-header">
+                    <button id="backToClientBtn" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </button>
+                    <h2><i class="fas fa-user-shield"></i> Painel Administrativo</h2>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="appointments">
+                        <i class="fas fa-calendar-check"></i> Agendamentos
+                    </button>
+                    <button class="tab-btn" data-tab="services">
+                        <i class="fas fa-cut"></i> Serviços
+                    </button>
+                    <button class="tab-btn" data-tab="schedule">
+                        <i class="fas fa-clock"></i> Horários
+                    </button>
+                    <button class="tab-btn" data-tab="settings">
+                        <i class="fas fa-cog"></i> Configurações
+                    </button>
+                </div>
+
+                <!-- Appointments Tab -->
+                <div id="appointmentsTab" class="tab-content active">
+                    <div class="tab-header">
+                        <h3>Agendamentos</h3>
+                        <div class="filters">
+                            <select id="statusFilter" class="form-control">
+                                <option value="">Todos os Status</option>
+                                <option value="pending">Pendente</option>
+                                <option value="confirmed">Confirmado</option>
+                                <option value="completed">Concluído</option>
+                                <option value="cancelled">Cancelado</option>
+                            </select>
+                            <input type="date" id="dateFilter" class="form-control">
+                        </div>
+                    </div>
+                    <div id="appointmentsList" class="appointments-list">
+                        <!-- Appointments loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Services Tab -->
+                <div id="servicesTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Gerenciar Serviços</h3>
+                        <button id="addServiceBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Adicionar Serviço
+                        </button>
+                    </div>
+                    <div id="adminServicesList" class="admin-services-list">
+                        <!-- Services loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Schedule Tab -->
+                <div id="scheduleTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Gerenciar Horários</h3>
+                        <button id="addScheduleBtn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Adicionar Horários
+                        </button>
+                    </div>
+                    <div id="scheduleList" class="schedule-list">
+                        <!-- Schedule loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Configurações do Salão</h3>
+                    </div>
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Endereço</label>
+                            <input type="text" id="settingAddress" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> Telefone</label>
+                            <input type="tel" id="settingPhone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fab fa-whatsapp"></i> WhatsApp</label>
+                            <input type="tel" id="settingWhatsapp" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-clock"></i> Horário de Funcionamento</label>
+                            <input type="text" id="settingHours" class="form-control">
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Salvar Configurações
+                        </button>
+                    </form>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Glaucia Andrade Estúdio de Beleza - Todos os direitos reservados</p>
+        </footer>
+
+    </div>
+
+    <!-- Service Modal -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">Adicionar Serviço</h3>
+                <button class="modal-close" data-modal="serviceModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="serviceForm">
+                    <input type="hidden" id="serviceId">
+                    <div class="form-group">
+                        <label>Nome do Serviço</label>
+                        <input type="text" id="serviceName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Duração (minutos)</label>
+                        <input type="number" id="serviceDuration" class="form-control" required min="15" step="15">
+                    </div>
+                    <div class="form-group">
+                        <label>Preço (R$)</label>
+                        <input type="number" id="servicePrice" class="form-control" required min="0" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="serviceActive" checked>
+                            Serviço ativo
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-save"></i> Salvar Serviço
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Modal -->
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Adicionar Horários</h3>
+                <button class="modal-close" data-modal="scheduleModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="scheduleDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário Inicial</label>
+                        <input type="time" id="scheduleStartTime" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário Final</label>
+                        <input type="time" id="scheduleEndTime" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Intervalo (minutos)</label>
+                        <input type="number" id="scheduleInterval" class="form-control" required min="15" step="15" value="30">
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block">
+                        <i class="fas fa-plus"></i> Gerar Horários
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content modal-small">
+            <div class="modal-body text-center">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Agendamento Confirmado!</h3>
+                <p id="successMessage">Seu horário foi agendado com sucesso.</p>
+                <button class="btn btn-primary btn-block" data-modal="successModal">
+                    <i class="fas fa-check"></i> OK
+                </button>
+                <button id="whatsappConfirmBtn" class="btn btn-success btn-block">
+                    <i class="fab fa-whatsapp"></i> Confirmar no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/booking.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+    </script>
+</body>
+</html>
